@@ -1,7 +1,6 @@
-# Generated cache/checkpoint artifacts (see PRD.md §2.1 — every expensive
-# stage is checkpointed under CFG.CACHE_ROOT). None of this is reproducible
-# input; it's regenerated from OpenAlex + the notebook.
-orca_gcn_caif/
+# Saved results: every expensive step is saved under CFG.CACHE_ROOT.
+# None of this is source; it is regenerated from OpenAlex and the notebook.
+orca_gcn_caif*
 *.parquet
 *.npy
 *.pt

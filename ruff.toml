@@ -1,0 +1,11 @@
+# Lint settings. The code that matters is in src/ORCA_GCN_CAIF.ipynb.
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "RUF"]
+ignore = [
+    "E701", "E702", "E731",          # compact style used in the notebook
+    "RUF001", "RUF003",              # Greek symbols are intentional
+    "B905", "UP031",                 # zip(strict=) and % formatting
+]

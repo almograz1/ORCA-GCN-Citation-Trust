@@ -1,18 +1,39 @@
-# Reference pins for local dev only. On Colab, Cell 0 of ORCA_GCN_CAIF.ipynb
-# installs what's actually available on the runtime — see PRD.md §3.4/R5 on
-# why Colab's preinstalled transformers/adapters versions can drift from this.
+# Local environment for ORCA_GCN_CAIF.ipynb: the versions it was last run with
+# (Linux, Python 3.13, NVIDIA GPU). Colab does not read this file; Cell 0 of the
+# notebook installs what it needs there.
+#
+# Install both lines, from the repository root:
+#   pip install -r src/requirements.txt
+#   pip install --no-deps GraphRicciCurvature==0.6.1
+#
+# GraphRicciCurvature is installed separately because it declares scipy<=1.13.1,
+# which has no Python 3.13 wheel. It does not import scipy itself, so its real
+# dependencies (POT, networkit, python-louvain, networkx, numpy) are listed here.
 
-GraphRicciCurvature>=0.5.3.1
-POT>=0.9
-networkx>=3.4
-torch-geometric>=2.6
-torch>=2.4
-transformers>=4.44
-adapters>=1.0
-sentence-transformers
-pyarrow
-pandas
-scikit-learn
-psutil
-tqdm
-requests
+# curvature
+POT==0.9.7.post1
+networkit==11.2.2
+python-louvain==0.16
+networkx==3.7
+
+# models (adapters requires transformers 4.57.x)
+torch==2.14.1
+torch-geometric==2.8.1
+transformers==4.57.6
+adapters==1.3.0
+sentence-transformers==5.7.0
+
+# data and utilities
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.1
+scikit-learn==1.9.1
+pyarrow==26.0.1
+psutil==7.2.2
+tqdm==4.70.1
+requests==2.34.2
+urllib3==2.8.0
+
+# running the notebook
+ipykernel==7.4.0
+nbclient==0.11.0
